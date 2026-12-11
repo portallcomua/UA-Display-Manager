@@ -1,6 +1,7 @@
 <?php
 /**
  * Plugin Name: UA Display Manager
+ * Update URI: https://github.com/portallcomua/UA-Display-Manager
  * Plugin URI: https://uaserver.pp.ua
  * Description: Керування відображенням шорткодів, віджетів WordPress та окремих віджетів Elementor на вибраних сторінках.
  * Version: 1.0.1
@@ -855,3 +856,5 @@ final class UA_Display_Manager {
 }
 
 new UA_Display_Manager();
+require_once __DIR__ . '/ua-repo-updater.php';
+new UA_Repo_Updater( __FILE__, 'portallcomua/UA-Display-Manager', 'ua-display-manager', '1.0.1', 'ua-display-manager.zip', 'UA Display Manager' );
