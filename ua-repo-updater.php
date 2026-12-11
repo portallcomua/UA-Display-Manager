@@ -137,7 +137,9 @@ if ( ! class_exists( 'UA_Repo_Updater' ) ) {
             $release = $this->release();
             if ( ! $release ) { return $transient; }
             $version = $this->version( $release );
-            if ( $version && version_compare( $version, $this->version, '>' ) ) {
+            $plugin_data = get_file_data( $this->file, array( 'Version' => 'Version' ), 'plugin' );
+            $local_version = ! empty( $plugin_data['Version'] ) ? $plugin_data['Version'] : $this->version;
+            if ( $version && version_compare( $version, $local_version, '>' ) ) {
                 $item = $this->update_object( $plugin, $release, $version );
                 if ( $item ) { $transient->response[ $plugin ] = $item; }
             }
